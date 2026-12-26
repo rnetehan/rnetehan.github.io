@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Metehan | Game, Mobile (.NET MAUI) &amp; Software Developer</title>
-<meta name="description" content="Freelance 2D/3D Game Developer (Godot), Mobile App Developer (.NET MAUI), C# Desktop & Python/MySQL Developer.">
+<title>Metehan | Oyun, Mobil (.NET MAUI) &amp; Yazılım Geliştirici</title>
+<meta name="description" content="Freelance 2D/3D Oyun Geliştirici (Godot), Mobil Uygulama Geliştirici (.NET MAUI), C# Masaüstü & Python/MySQL Geliştirici.">
 <meta name="theme-color" content="#0b0d14">
+<link rel="icon" type="image/jpeg" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -39,7 +40,7 @@
     position: sticky; top: 0; z-index: 50;
     display: flex; align-items: center; justify-content: space-between;
     padding: 16px 6vw;
-    background: rgba(11, 13, 20, 0.85);
+    background: rgba(11, 13, 20, 0.88);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
   }
@@ -47,20 +48,25 @@
     display: flex; align-items: center; gap: 10px;
     font-weight: 700; font-size: 1.2rem; letter-spacing: 0.3px;
   }
-  .brand-badge {
-    width: 34px; height: 34px; border-radius: 10px;
-    background: linear-gradient(135deg, var(--acc), var(--acc2));
-    display: grid; place-items: center; font-weight: 800; color: #0b0d14;
+  .brand-logo {
+    width: 34px; height: 34px; border-radius: 9px; object-fit: cover;
+    border: 1px solid var(--line);
   }
-  .nav-right { display: flex; align-items: center; gap: 22px; }
+  .nav-right { display: flex; align-items: center; gap: 18px; }
   .nav-links { display: flex; gap: 20px; list-style: none; font-size: 0.92rem; color: var(--mut); }
   .nav-links a:hover { color: var(--acc); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--acc), var(--acc2));
+    color: #090b10; padding: 7px 14px; border-radius: 999px;
+    font-weight: 700; font-size: 0.82rem; transition: 0.2s;
+  }
+  .nav-cta:hover { transform: translateY(-1px); filter: brightness(1.08); }
   .lang-btn {
     background: var(--card); color: var(--txt); border: 1px solid var(--line);
     padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: 0.8rem; cursor: pointer;
   }
   .lang-btn:hover { border-color: var(--acc); color: var(--acc); }
-  @media (max-width: 720px) { .nav-links { display: none; } }
+  @media (max-width: 760px) { .nav-links { display: none; } }
 
   /* HERO */
   .hero {
@@ -91,7 +97,7 @@
   .btn {
     display: inline-flex; align-items: center; gap: 8px;
     padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 0.94rem;
-    transition: 0.2s; border: 1px solid transparent; cursor: pointer;
+    transition: 0.2s; border: 1px solid transparent; cursor: pointer; font-family: inherit;
   }
   .btn-primary { background: linear-gradient(135deg, var(--acc), var(--acc2)); color: #090b10; }
   .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
@@ -99,7 +105,7 @@
   .btn-ghost:hover { border-color: var(--acc); color: var(--acc); }
 
   /* SECTIONS */
-  section { padding: 72px 6vw; }
+  section { padding: 72px 6vw; scroll-margin-top: 72px; }
   .sec-title { font-size: 1.85rem; margin-bottom: 8px; }
   .sec-sub { color: var(--mut); margin-bottom: 36px; font-size: 0.98rem; }
 
@@ -154,10 +160,53 @@
   /* CONTACT */
   .contact-box {
     background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(139, 92, 246, 0.1));
-    border: 1px solid var(--line); border-radius: 18px; padding: 40px 28px; text-align: center;
+    border: 1px solid var(--line); border-radius: 18px; padding: 42px 28px; text-align: center;
   }
   .contact-box h2 { font-size: 1.9rem; margin-bottom: 10px; }
   .contact-box p { color: var(--mut); max-width: 560px; margin: 0 auto 24px; }
+
+  /* FLOATING CONTACT WIDGET */
+  .fab-contact {
+    position: fixed; right: 22px; bottom: 22px; z-index: 60;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 18px; border-radius: 999px;
+    background: linear-gradient(135deg, var(--acc), var(--acc2));
+    color: #090b10; font-weight: 700; font-size: 0.9rem;
+    box-shadow: 0 12px 30px rgba(56, 189, 248, 0.35);
+    transition: 0.2s;
+  }
+  .fab-contact:hover { transform: translateY(-3px); filter: brightness(1.08); }
+
+  /* EMAIL MODAL */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(5, 7, 12, 0.78); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 28px; width: 100%; max-width: 440px; text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  }
+  .modal-card h3 { font-size: 1.35rem; margin-bottom: 8px; }
+  .modal-email {
+    display: inline-block; margin: 8px 0 14px; padding: 8px 14px;
+    border-radius: 10px; background: var(--bg2); border: 1px solid var(--line);
+    font-family: monospace; font-size: 0.95rem; color: var(--acc);
+  }
+  .modal-card p { color: var(--mut); font-size: 0.92rem; margin-bottom: 22px; }
+  .modal-actions { display: flex; flex-direction: column; gap: 10px; }
+  .modal-actions .btn { justify-content: center; width: 100%; }
+  .modal-close {
+    margin-top: 14px; background: transparent; border: none; color: var(--mut);
+    font-size: 0.85rem; cursor: pointer; padding: 6px 12px;
+  }
+  .modal-close:hover { color: var(--txt); }
+  .copy-feedback {
+    margin-top: 10px; font-size: 0.85rem; font-weight: 600; color: #86efac;
+    min-height: 20px;
+  }
 
   footer {
     text-align: center; padding: 28px 6vw; border-top: 1px solid var(--line);
@@ -169,62 +218,63 @@
 
 <nav>
   <a href="#" class="brand">
-    <span class="brand-badge">M</span>
+    <img src="logo.jpg" alt="Metehan Logo" class="brand-logo">
     <span>Metehan</span>
   </a>
   <div class="nav-right">
     <ul class="nav-links">
-      <li><a href="#services" data-i18n="nav_services">Services</a></li>
-      <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
-      <li><a href="#skills" data-i18n="nav_skills">Tech Stack</a></li>
-      <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+      <li><a href="#services" data-i18n="nav_services">Hizmetler</a></li>
+      <li><a href="#projects" data-i18n="nav_projects">Projeler</a></li>
+      <li><a href="#skills" data-i18n="nav_skills">Teknolojiler</a></li>
+      <li><a href="#contact" data-i18n="nav_contact">İletişim</a></li>
     </ul>
-    <button class="lang-btn" id="langToggle" onclick="toggleLang()">TR</button>
+    <a href="#contact" class="nav-cta" data-i18n="nav_cta">✉️ İletişim</a>
+    <button class="lang-btn" id="langToggle" onclick="toggleLang()">EN</button>
   </div>
 </nav>
 
 <header class="hero">
   <div class="container">
-    <div class="status-pill"><span class="status-dot"></span> <span data-i18n="status">Available for Freelance Projects</span></div>
+    <div class="status-pill"><span class="status-dot"></span> <span data-i18n="status">Freelance Projelere Açık</span></div>
     <h1>
-      <span data-i18n="hero_hi">Hi, I'm Metehan —</span><br>
-      <span class="gradient-txt" data-i18n="hero_role">Game, Mobile &amp; Software Developer</span>
+      <span data-i18n="hero_hi">Merhaba, Ben Metehan —</span><br>
+      <span class="gradient-txt" data-i18n="hero_role">Oyun, Mobil ve Yazılım Geliştirici</span>
     </h1>
     <p data-i18n="hero_desc">
-      I build 2D &amp; 3D games in Godot Engine, cross-platform mobile apps (Android &amp; iOS) with .NET MAUI, Windows desktop software in C# WinForms, and Python / MySQL / SQLite solutions.
+      Godot Engine ile 2D/3D oyunlar, .NET MAUI ile Android &amp; iOS mobil uygulamalar, C# WinForms ile Windows masaüstü yazılımları ve Python / MySQL / SQLite çözümleri geliştiriyorum.
     </p>
     <div class="cta-row">
-      <a href="#projects" class="btn btn-primary" data-i18n="cta_projects">Explore My Projects</a>
+      <a href="#projects" class="btn btn-primary" data-i18n="cta_projects">Projelerimi İncele</a>
       <a href="https://github.com/rnetehan" target="_blank" rel="noopener" class="btn btn-ghost">GitHub (@rnetehan)</a>
-      <a href="#contact" class="btn btn-ghost" data-i18n="cta_hire">Hire Me</a>
+      <a href="#contact" class="btn btn-ghost" data-i18n="cta_hire">İletişime Geç</a>
     </div>
   </div>
 </header>
 
 <section id="services">
   <div class="container">
-    <h2 class="sec-title" data-i18n="srv_title">What I Can Build For You</h2>
-    <p class="sec-sub" data-i18n="srv_sub">Clean, maintainable software tailored to your exact requirements.</p>
+    <h2 class="sec-title" data-i18n="srv_title">Sizin İçin Neler Geliştirebilirim?</h2>
+    <p class="sec-sub" data-i18n="srv_sub">İhtiyaçlarınıza özel, temiz ve sürdürülebilir yazılım çözümleri.</p>
     <div class="grid-2">
       <div class="card">
         <div class="card-icon">📱</div>
-        <h3 data-i18n="srv1_t">Mobile Apps (.NET MAUI)</h3>
-        <p data-i18n="srv1_d">Cross-platform Android &amp; iOS applications with modern XAML UI, audio/media playback, offline caching, playlists, and bilingual localization.</p>
+        <h3 data-i18n="srv1_t">Mobil Uygulamalar (.NET MAUI)</h3>
+        <p data-i18n="srv1_d">Modern XAML arayüzlü, medya oynatma, çevrimdışı önbellekleme, çalma listesi ve çoklu dil destekli çapraz platform Android &amp; iOS uygulamaları.</p>
       </div>
       <div class="card">
         <div class="card-icon">🎮</div>
-        <h3 data-i18n="srv2_t">2D &amp; 3D Games (Godot)</h3>
-        <p data-i18n="srv2_d">Full gameplay systems, character controllers, AI behavior, inventory &amp; quest systems, save/load, UI/HUD, and localization for any 2D or 3D genre.</p>
+        <h3 data-i18n="srv2_t">2D &amp; 3D Oyunlar (Godot)</h3>
+        <p data-i18n="srv2_d">Her türden 2D veya 3D oyun için karakter kontrolü, yapay zekâ, envanter/görev sistemleri, kayıt/yükleme, arayüz (UI/HUD) ve dil desteği.</p>
       </div>
       <div class="card">
         <div class="card-icon">🖥️</div>
-        <h3 data-i18n="srv3_t">Desktop Software (C# / .NET)</h3>
-        <p data-i18n="srv3_d">Custom Windows management tools, Admin/User portals, CRUD apps, photo galleries, and automated SQLite / MySQL database backups.</p>
+        <h3 data-i18n="srv3_t">Masaüstü Yazılım (C# / .NET)</h3>
+        <p data-i18n="srv3_d">İşletmelere özel Windows yönetim programları, Yönetici/Kullanıcı panelleri, çoklu fotoğraf galerisi ve otomatik SQLite / MySQL yedekleme.</p>
       </div>
       <div class="card">
         <div class="card-icon">🐍</div>
-        <h3 data-i18n="srv4_t">Python, Databases &amp; Web</h3>
-        <p data-i18n="srv4_d">Python automation scripts, clean MySQL &amp; SQLite relational schemas, and modern responsive HTML5 &amp; CSS3 landing pages.</p>
+        <h3 data-i18n="srv4_t">Python, Veritabanı &amp; Web</h3>
+        <p data-i18n="srv4_d">Python otomasyon araçları, düzenli MySQL &amp; SQLite veritabanı mimarisi ve modern mobil uyumlu HTML5 &amp; CSS3 web sayfaları.</p>
       </div>
     </div>
   </div>
@@ -232,8 +282,8 @@
 
 <section id="projects" style="background: var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
   <div class="container">
-    <h2 class="sec-title" data-i18n="proj_title">Featured Projects</h2>
-    <p class="sec-sub" data-i18n="proj_sub">Real, shippable applications — try the live builds and explore the repositories.</p>
+    <h2 class="sec-title" data-i18n="proj_title">Öne Çıkan Projeler</h2>
+    <p class="sec-sub" data-i18n="proj_sub">Doğrudan indirip deneyebileceğiniz gerçek uygulamalar ve açık kaynak depolar.</p>
 
     <div class="proj-grid">
       <!-- MelodyBox -->
@@ -247,11 +297,11 @@
             <span class="tag">Android APK</span>
             <span class="tag">Windows EXE</span>
           </div>
-          <h3>MelodyBox — Music Player</h3>
-          <p data-i18n="p1_d">100% free cross-platform music app for Android &amp; Windows featuring Spotify playlist import, smart background pre-caching, offline downloads, and TR/EN localization.</p>
+          <h3 data-i18n="p1_t">MelodyBox — Müzik Uygulaması</h3>
+          <p data-i18n="p1_d">Spotify çalma listesi aktarımı, akıllı arka plan ön-indirme, sınırsız çevrimdışı indirme ve TR/EN dil desteği sunan %100 ücretsiz Android &amp; Windows müzik uygulaması.</p>
           <div class="proj-actions">
-            <a href="https://github.com/rnetehan/melodybox-app/releases/latest/download/MelodyBox-Android.apk" class="btn-sm green">Android .APK</a>
-            <a href="https://github.com/rnetehan/melodybox-app/releases/latest/download/MelodyBox-Windows.zip" class="btn-sm">Windows .EXE</a>
+            <a href="https://github.com/rnetehan/melodybox-app/releases/latest/download/MelodyBox-Android.apk" class="btn-sm green" data-i18n="p1_apk">Android .APK İndir</a>
+            <a href="https://github.com/rnetehan/melodybox-app/releases/latest/download/MelodyBox-Windows.zip" class="btn-sm" data-i18n="p1_exe">Windows .EXE İndir</a>
             <a href="https://github.com/rnetehan/melodybox-app" target="_blank" class="btn-sm">GitHub →</a>
           </div>
         </div>
@@ -265,14 +315,14 @@
         <div class="proj-body">
           <div class="proj-tags">
             <span class="tag">Godot 4.6</span>
-            <span class="tag">3D Game</span>
+            <span class="tag" data-i18n="tag_3d">3D Oyun</span>
             <span class="tag">GDScript</span>
           </div>
-          <h3>St. Jude Laboratory (3D Game)</h3>
-          <p data-i18n="p2_d">First-person 3D survival horror game set in a secret laboratory with sound/light stealth AI, night vision, 3-slot inventory, save/load, and TR/EN localization.</p>
+          <h3 data-i18n="p2_t">St. Jude Laboratuvarı (3D Oyun)</h3>
+          <p data-i18n="p2_d">Gizli bir laboratuvarda geçen; ses/ışık duyarlı yapay zekâ, gece görüşü, 3 slotlu envanter, kayıt sistemi ve TR/EN dil destekli birinci şahıs 3D korku oyunu.</p>
           <div class="proj-actions">
-            <a href="https://github.com/rnetehan/lab-horror-showcase/releases/latest/download/KorkuOyunu-Windows.zip" class="btn-sm red">Play Windows .EXE</a>
-            <a href="https://github.com/rnetehan/lab-horror-showcase" target="_blank" class="btn-sm">Showcase →</a>
+            <a href="https://github.com/rnetehan/lab-horror-showcase/releases/latest/download/KorkuOyunu-Windows.zip" class="btn-sm red" data-i18n="p2_play">Windows .EXE İndir</a>
+            <a href="https://github.com/rnetehan/lab-horror-showcase" target="_blank" class="btn-sm" data-i18n="p2_show">Vitrin →</a>
           </div>
         </div>
       </article>
@@ -286,10 +336,10 @@
             <span class="tag">.NET WinForms</span>
             <span class="tag">SQLite</span>
           </div>
-          <h3>Emlakçı — Real Estate Desktop</h3>
-          <p data-i18n="p3_d">Full desktop real estate management system with Admin/User portals, multi-image property galleries, advanced filtering, and automated SQLite database backups.</p>
+          <h3 data-i18n="p3_t">Emlakçı — Masaüstü Yönetim Sistemi</h3>
+          <p data-i18n="p3_d">Yönetici/Kullanıcı rolleri, çoklu fotoğraf galerisi, detaylı ilan filtreleme ve otomatik SQLite yedekleme özellikli masaüstü emlak yönetim uygulaması.</p>
           <div class="proj-actions">
-            <a href="https://github.com/rnetehan/emlakci-real-estate-desktop" target="_blank" class="btn-sm">Source Code →</a>
+            <a href="https://github.com/rnetehan/emlakci-real-estate-desktop" target="_blank" class="btn-sm" data-i18n="p3_src">Kaynak Kodu →</a>
           </div>
         </div>
       </article>
@@ -301,12 +351,12 @@
           <div class="proj-tags">
             <span class="tag">HTML5</span>
             <span class="tag">CSS3</span>
-            <span class="tag">Responsive</span>
+            <span class="tag" data-i18n="tag_resp">Mobil Uyumlu</span>
           </div>
-          <h3>Hayko Cepkin — Discography Site</h3>
-          <p data-i18n="p4_d">Modern dark-themed responsive artist website showcasing discography, song stories, stage history, and dynamic event listings.</p>
+          <h3 data-i18n="p4_t">Hayko Cepkin — Diskografi Sitesi</h3>
+          <p data-i18n="p4_d">Diskografi, şarkı hikâyeleri, sahne geçmişi ve dinamik etkinlik listesini sunan karanlık temalı mobil uyumlu sanatçı web sitesi.</p>
           <div class="proj-actions">
-            <a href="https://rnetehan.github.io/hayko-cepkin-fan-site/" target="_blank" class="btn-sm green">Live Demo →</a>
+            <a href="https://rnetehan.github.io/hayko-cepkin-fan-site/" target="_blank" class="btn-sm green" data-i18n="p4_demo">Canlı Demo →</a>
             <a href="https://github.com/rnetehan/hayko-cepkin-fan-site" target="_blank" class="btn-sm">GitHub →</a>
           </div>
         </div>
@@ -317,8 +367,8 @@
 
 <section id="skills">
   <div class="container">
-    <h2 class="sec-title" data-i18n="sk_title">Tech Stack &amp; Tools</h2>
-    <p class="sec-sub" data-i18n="sk_sub">Technologies I work with daily.</p>
+    <h2 class="sec-title" data-i18n="sk_title">Kullandığım Teknolojiler</h2>
+    <p class="sec-sub" data-i18n="sk_sub">Aktif olarak üretim yaptığım araç ve diller.</p>
     <div class="skills-grid">
       <span class="chip">Godot Engine (2D &amp; 3D)</span>
       <span class="chip">GDScript</span>
@@ -337,44 +387,45 @@
 <section id="contact">
   <div class="container">
     <div class="contact-box">
-      <h2 data-i18n="ct_title">Have a Project in Mind?</h2>
-      <p data-i18n="ct_desc">Whether you need a 2D/3D Godot game, a cross-platform .NET MAUI mobile app, a C# desktop tool, or a Python/MySQL solution — let's build it together.</p>
+      <h2 data-i18n="ct_title">Aklınızda Bir Proje mi Var?</h2>
+      <p data-i18n="ct_desc">2D/3D Godot oyunu, .NET MAUI mobil uygulama, C# masaüstü yazılım veya Python/MySQL çözümü için birlikte çalışabiliriz.</p>
       <div class="cta-row" style="justify-content: center;">
-        <a href="mailto:metehantambas4116@gmail.com" class="btn btn-primary">✉️ metehantambas4116@gmail.com</a>
-        <a href="https://github.com/rnetehan" target="_blank" class="btn btn-ghost">GitHub Profile (@rnetehan)</a>
+        <button type="button" class="btn btn-primary" onclick="openEmailModal()">✉️ metehantambas4116@gmail.com</button>
+        <a href="https://github.com/rnetehan" target="_blank" class="btn btn-ghost" data-i18n="ct_gh">GitHub Profili (@rnetehan)</a>
       </div>
     </div>
   </div>
 </section>
 
-<footer>
-  © 2026 Metehan (@rnetehan) — Built with clean HTML5 &amp; CSS3.
+<!-- Floating Contact Button -->
+<a href="#contact" class="fab-contact" data-i18n="fab_contact">✉️ İletişim</a>
+
+<!-- Email Action Modal -->
+<div class="modal-backdrop" id="emailModal" onclick="if(event.target===this) closeEmailModal()">
+  <div class="modal-card">
+    <h3 data-i18n="modal_title">E-posta ile İletişime Geç</h3>
+    <div class="modal-email">metehantambas4116@gmail.com</div>
+    <p data-i18n="modal_desc">E-posta adresini kopyalamak mı yoksa doğrudan Google Gmail üzerinden mesaj yazmak mı istersiniz?</p>
+    <div class="modal-actions">
+      <a id="gmailLink" href="https://mail.google.com/mail/?view=cm&fs=1&to=metehantambas4116@gmail.com&su=Proje%20%C4%B0leti%C5%9Fimi" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="modal_gmail">📧 Google Gmail'de Mesaj Yaz</a>
+      <button type="button" class="btn btn-ghost" onclick="copyEmail()" data-i18n="modal_copy">📋 E-posta Adresini Kopyala</button>
+    </div>
+    <div class="copy-feedback" id="copyFeedback"></div>
+    <button type="button" class="modal-close" onclick="closeEmailModal()" data-i18n="modal_close">Kapat</button>
+  </div>
+</div>
+
+<footer data-i18n="footer_txt">
+  © 2026 Metehan (@rnetehan) — Temiz HTML5 &amp; CSS3 ile geliştirildi.
 </footer>
 
 <script>
+const EMAIL = "metehantambas4116@gmail.com";
 const i18n = {
-  en: {
-    nav_services: "Services", nav_projects: "Projects", nav_skills: "Tech Stack", nav_contact: "Contact",
-    status: "Available for Freelance Projects",
-    hero_hi: "Hi, I'm Metehan —",
-    hero_role: "Game, Mobile & Software Developer",
-    hero_desc: "I build 2D & 3D games in Godot Engine, cross-platform mobile apps (Android & iOS) with .NET MAUI, Windows desktop software in C# WinForms, and Python / MySQL / SQLite solutions.",
-    cta_projects: "Explore My Projects", cta_hire: "Hire Me",
-    srv_title: "What I Can Build For You", srv_sub: "Clean, maintainable software tailored to your exact requirements.",
-    srv1_t: "Mobile Apps (.NET MAUI)", srv1_d: "Cross-platform Android & iOS applications with modern XAML UI, audio/media playback, offline caching, playlists, and bilingual localization.",
-    srv2_t: "2D & 3D Games (Godot)", srv2_d: "Full gameplay systems, character controllers, AI behavior, inventory & quest systems, save/load, UI/HUD, and localization for any 2D or 3D genre.",
-    srv3_t: "Desktop Software (C# / .NET)", srv3_d: "Custom Windows management tools, Admin/User portals, CRUD apps, photo galleries, and automated SQLite / MySQL database backups.",
-    srv4_t: "Python, Databases & Web", srv4_d: "Python automation scripts, clean MySQL & SQLite relational schemas, and modern responsive HTML5 & CSS3 landing pages.",
-    proj_title: "Featured Projects", proj_sub: "Real, shippable applications — try the live builds and explore the repositories.",
-    p1_d: "100% free cross-platform music app for Android & Windows featuring Spotify playlist import, smart background pre-caching, offline downloads, and TR/EN localization.",
-    p2_d: "First-person 3D survival horror game set in a secret laboratory with sound/light stealth AI, night vision, 3-slot inventory, save/load, and TR/EN localization.",
-    p3_d: "Full desktop real estate management system with Admin/User portals, multi-image property galleries, advanced filtering, and automated SQLite database backups.",
-    p4_d: "Modern dark-themed responsive artist website showcasing discography, song stories, stage history, and dynamic event listings.",
-    sk_title: "Tech Stack & Tools", sk_sub: "Technologies I work with daily.",
-    ct_title: "Have a Project in Mind?", ct_desc: "Whether you need a 2D/3D Godot game, a cross-platform .NET MAUI mobile app, a C# desktop tool, or a Python/MySQL solution — let's build it together."
-  },
   tr: {
+    page_title: "Metehan | Oyun, Mobil (.NET MAUI) & Yazılım Geliştirici",
     nav_services: "Hizmetler", nav_projects: "Projeler", nav_skills: "Teknolojiler", nav_contact: "İletişim",
+    nav_cta: "✉️ İletişim", fab_contact: "✉️ İletişim",
     status: "Freelance Projelere Açık",
     hero_hi: "Merhaba, Ben Metehan —",
     hero_role: "Oyun, Mobil ve Yazılım Geliştirici",
@@ -386,24 +437,111 @@ const i18n = {
     srv3_t: "Masaüstü Yazılım (C# / .NET)", srv3_d: "İşletmelere özel Windows yönetim programları, Yönetici/Kullanıcı panelleri, çoklu fotoğraf galerisi ve otomatik SQLite / MySQL yedekleme.",
     srv4_t: "Python, Veritabanı & Web", srv4_d: "Python otomasyon araçları, düzenli MySQL & SQLite veritabanı mimarisi ve modern mobil uyumlu HTML5 & CSS3 web sayfaları.",
     proj_title: "Öne Çıkan Projeler", proj_sub: "Doğrudan indirip deneyebileceğiniz gerçek uygulamalar ve açık kaynak depolar.",
+    p1_t: "MelodyBox — Müzik Uygulaması",
     p1_d: "Spotify çalma listesi aktarımı, akıllı arka plan ön-indirme, sınırsız çevrimdışı indirme ve TR/EN dil desteği sunan %100 ücretsiz Android & Windows müzik uygulaması.",
+    p1_apk: "Android .APK İndir", p1_exe: "Windows .EXE İndir",
+    tag_3d: "3D Oyun",
+    p2_t: "St. Jude Laboratuvarı (3D Oyun)",
     p2_d: "Gizli bir laboratuvarda geçen; ses/ışık duyarlı yapay zekâ, gece görüşü, 3 slotlu envanter, kayıt sistemi ve TR/EN dil destekli birinci şahıs 3D korku oyunu.",
+    p2_play: "Windows .EXE İndir", p2_show: "Vitrin →",
+    p3_t: "Emlakçı — Masaüstü Yönetim Sistemi",
     p3_d: "Yönetici/Kullanıcı rolleri, çoklu fotoğraf galerisi, detaylı ilan filtreleme ve otomatik SQLite yedekleme özellikli masaüstü emlak yönetim uygulaması.",
+    p3_src: "Kaynak Kodu →",
+    tag_resp: "Mobil Uyumlu",
+    p4_t: "Hayko Cepkin — Diskografi Sitesi",
     p4_d: "Diskografi, şarkı hikâyeleri, sahne geçmişi ve dinamik etkinlik listesini sunan karanlık temalı mobil uyumlu sanatçı web sitesi.",
+    p4_demo: "Canlı Demo →",
     sk_title: "Kullandığım Teknolojiler", sk_sub: "Aktif olarak üretim yaptığım araç ve diller.",
-    ct_title: "Aklınızda Bir Proje mi Var?", ct_desc: "2D/3D Godot oyunu, .NET MAUI mobil uygulama, C# masaüstü yazılım veya Python/MySQL çözümü için birlikte çalışabiliriz."
+    ct_title: "Aklınızda Bir Proje mi Var?", ct_desc: "2D/3D Godot oyunu, .NET MAUI mobil uygulama, C# masaüstü yazılım veya Python/MySQL çözümü için birlikte çalışabiliriz.",
+    ct_gh: "GitHub Profili (@rnetehan)",
+    modal_title: "E-posta ile İletişime Geç",
+    modal_desc: "E-posta adresini kopyalamak mı yoksa doğrudan Google Gmail üzerinden mesaj yazmak mı istersiniz?",
+    modal_gmail: "📧 Google Gmail'de Mesaj Yaz",
+    modal_copy: "📋 E-posta Adresini Kopyala",
+    modal_copied: "✓ E-posta adresi panoya kopyalandı!",
+    modal_close: "Kapat",
+    gmail_subject: "Proje%20%C4%B0leti%C5%9Fimi",
+    footer_txt: "© 2026 Metehan (@rnetehan) — Temiz HTML5 & CSS3 ile geliştirildi."
+  },
+  en: {
+    page_title: "Metehan | Game, Mobile (.NET MAUI) & Software Developer",
+    nav_services: "Services", nav_projects: "Projects", nav_skills: "Tech Stack", nav_contact: "Contact",
+    nav_cta: "✉️ Contact", fab_contact: "✉️ Contact",
+    status: "Available for Freelance Projects",
+    hero_hi: "Hi, I'm Metehan —",
+    hero_role: "Game, Mobile & Software Developer",
+    hero_desc: "I build 2D & 3D games in Godot Engine, cross-platform mobile apps (Android & iOS) with .NET MAUI, Windows desktop software in C# WinForms, and Python / MySQL / SQLite solutions.",
+    cta_projects: "Explore My Projects", cta_hire: "Contact Me",
+    srv_title: "What I Can Build For You", srv_sub: "Clean, maintainable software tailored to your exact requirements.",
+    srv1_t: "Mobile Apps (.NET MAUI)", srv1_d: "Cross-platform Android & iOS applications with modern XAML UI, audio/media playback, offline caching, playlists, and bilingual localization.",
+    srv2_t: "2D & 3D Games (Godot)", srv2_d: "Full gameplay systems, character controllers, AI behavior, inventory & quest systems, save/load, UI/HUD, and localization for any 2D or 3D genre.",
+    srv3_t: "Desktop Software (C# / .NET)", srv3_d: "Custom Windows management tools, Admin/User portals, CRUD apps, photo galleries, and automated SQLite / MySQL database backups.",
+    srv4_t: "Python, Databases & Web", srv4_d: "Python automation scripts, clean MySQL & SQLite relational schemas, and modern responsive HTML5 & CSS3 landing pages.",
+    proj_title: "Featured Projects", proj_sub: "Real, shippable applications — try the live builds and explore the repositories.",
+    p1_t: "MelodyBox — Music Player",
+    p1_d: "100% free cross-platform music app for Android & Windows featuring Spotify playlist import, smart background pre-caching, offline downloads, and TR/EN localization.",
+    p1_apk: "Download Android .APK", p1_exe: "Download Windows .EXE",
+    tag_3d: "3D Game",
+    p2_t: "St. Jude Laboratory (3D Game)",
+    p2_d: "First-person 3D survival horror game set in a secret laboratory with sound/light stealth AI, night vision, 3-slot inventory, save/load, and TR/EN localization.",
+    p2_play: "Download Windows .EXE", p2_show: "Showcase →",
+    p3_t: "Emlakçı — Real Estate Desktop",
+    p3_d: "Full desktop real estate management system with Admin/User portals, multi-image property galleries, advanced filtering, and automated SQLite database backups.",
+    p3_src: "Source Code →",
+    tag_resp: "Responsive",
+    p4_t: "Hayko Cepkin — Discography Site",
+    p4_d: "Modern dark-themed responsive artist website showcasing discography, song stories, stage history, and dynamic event listings.",
+    p4_demo: "Live Demo →",
+    sk_title: "Tech Stack & Tools", sk_sub: "Technologies I work with daily.",
+    ct_title: "Have a Project in Mind?", ct_desc: "Whether you need a 2D/3D Godot game, a cross-platform .NET MAUI mobile app, a C# desktop tool, or a Python/MySQL solution — let's build it together.",
+    ct_gh: "GitHub Profile (@rnetehan)",
+    modal_title: "Contact via Email",
+    modal_desc: "Would you like to copy the email address or compose a message directly in Google Gmail?",
+    modal_gmail: "📧 Compose in Google Gmail",
+    modal_copy: "📋 Copy Email Address",
+    modal_copied: "✓ Email address copied to clipboard!",
+    modal_close: "Close",
+    gmail_subject: "Project%20Inquiry",
+    footer_txt: "© 2026 Metehan (@rnetehan) — Built with clean HTML5 & CSS3."
   }
 };
-let cur = 'en';
-function toggleLang() {
-  cur = cur === 'en' ? 'tr' : 'en';
+
+let cur = 'tr';
+function applyLang(lang) {
+  cur = lang;
   document.documentElement.lang = cur;
-  document.getElementById('langToggle').textContent = cur === 'en' ? 'TR' : 'EN';
+  document.title = i18n[cur].page_title;
+  document.getElementById('langToggle').textContent = cur === 'tr' ? 'EN' : 'TR';
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const k = el.getAttribute('data-i18n');
     if (i18n[cur][k]) el.textContent = i18n[cur][k];
   });
+  document.getElementById('gmailLink').href =
+    `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${i18n[cur].gmail_subject}`;
 }
+function toggleLang() { applyLang(cur === 'tr' ? 'en' : 'tr'); }
+
+function openEmailModal() {
+  document.getElementById('copyFeedback').textContent = '';
+  document.getElementById('emailModal').classList.add('open');
+}
+function closeEmailModal() {
+  document.getElementById('emailModal').classList.remove('open');
+}
+function copyEmail() {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(EMAIL).then(() => {
+      document.getElementById('copyFeedback').textContent = i18n[cur].modal_copied;
+    });
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = EMAIL; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    document.getElementById('copyFeedback').textContent = i18n[cur].modal_copied;
+  }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeEmailModal(); });
+applyLang('tr');
 </script>
 </body>
 </html>
