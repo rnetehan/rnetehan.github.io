@@ -46,7 +46,7 @@
     border-bottom: 1px solid var(--line);
   }
   .brand {
-    display: flex; align-items: center; gap: 10px;
+    display: flex; align-items: center; gap: 10px; white-space: nowrap;
     font-weight: 700; font-size: 1.15rem; letter-spacing: 0.3px;
   }
   .brand-logo {
@@ -54,16 +54,16 @@
     border: 1px solid var(--line);
   }
   .brand-sub {
-    font-size: 0.72rem; font-weight: 600; color: var(--acc);
+    font-size: 0.72rem; font-weight: 600; color: var(--acc); white-space: nowrap;
     padding: 2px 8px; border-radius: 999px;
     background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.28);
   }
   .nav-right { display: flex; align-items: center; gap: 16px; }
-  .nav-links { display: flex; gap: 18px; list-style: none; font-size: 0.9rem; color: var(--mut); }
+  .nav-links { display: flex; gap: 18px; list-style: none; font-size: 0.9rem; color: var(--mut); white-space: nowrap; }
   .nav-links a:hover { color: var(--acc); }
   .nav-cta {
     background: linear-gradient(135deg, var(--acc), var(--acc2));
-    color: #090b10; padding: 7px 14px; border-radius: 999px;
+    color: #090b10; padding: 7px 14px; border-radius: 999px; white-space: nowrap;
     font-weight: 700; font-size: 0.82rem; transition: 0.2s;
   }
   .nav-cta:hover { transform: translateY(-1px); filter: brightness(1.08); }
@@ -72,7 +72,7 @@
     padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: 0.8rem; cursor: pointer;
   }
   .lang-btn:hover { border-color: var(--acc); color: var(--acc); }
-  @media (max-width: 860px) { .nav-links { display: none; } }
+  @media (max-width: 1040px) { .nav-links { display: none; } }
   @media (max-width: 480px) { .brand-sub { display: none; } }
 
   /* HERO */
