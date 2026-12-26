@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Metehan &amp; Ferbil Studio | Oyun, Mobil Uygulama &amp; Yazılım Geliştirici</title>
-<meta name="description" content="Metehan (@rnetehan) &amp; Ferbil Studio — Google Play mobil uygulamaları (Dönüştürücü), 2D/3D Godot oyunları, .NET MAUI &amp; C# yazılım çözümleri.">
+<meta name="description" content="Metehan (@rnetehan) &amp; Ferbil Studio — Google Play mobil uygulamaları, 2D/3D Godot oyunları, .NET MAUI &amp; C# yazılım çözümleri.">
 <meta name="theme-color" content="#0b0d14">
 <link rel="icon" type="image/jpeg" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -198,6 +198,16 @@
   .btn-sm.red { background: rgba(244, 63, 94, 0.15); border-color: rgba(244, 63, 94, 0.45); color: #fda4af; }
   .btn-sm.purple { background: rgba(139, 92, 246, 0.15); border-color: rgba(139, 92, 246, 0.45); color: #c4b5fd; }
 
+  /* COMING SOON BANNER */
+  .coming-soon-box {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(139, 92, 246, 0.1));
+    border: 1px dashed rgba(56, 189, 248, 0.4);
+    border-radius: 18px; padding: 52px 28px; text-align: center;
+  }
+  .coming-soon-icon { font-size: 2.8rem; margin-bottom: 12px; }
+  .coming-soon-box h3 { font-size: 1.65rem; margin-bottom: 10px; }
+  .coming-soon-box p { color: var(--mut); max-width: 540px; margin: 0 auto 22px; font-size: 0.96rem; }
+
   /* CONTACT */
   .contact-box {
     background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(139, 92, 246, 0.1));
@@ -343,50 +353,14 @@
       <span class="studio-badge">📱 Ferbil Studio • Google Play</span>
     </div>
 
-    <div class="proj-grid">
-      <!-- Dönüştürücü (Converter App) -->
-      <article class="proj-card featured">
-        <div class="proj-thumb icon-mode converter-bg" style="font-size: 3.6rem;">
-          🔄
-          <span class="thumb-badge" data-i18n="badge_play">Google Play</span>
-        </div>
-        <div class="proj-body">
-          <div class="proj-tags">
-            <span class="tag green">Google Play</span>
-            <span class="tag">Android</span>
-            <span class="tag purple" data-i18n="tag_utility">Araç / Utility</span>
-          </div>
-          <h3 data-i18n="app1_t">Dönüştürücü</h3>
-          <p data-i18n="app1_d">Günlük kullanımda hızlı, sade ve çevrimdışı çalışabilen Android dönüştürücü uygulaması. Temiz arayüzü ve gizlilik odaklı yapısıyla Google Play'de yayınlanmak üzere hazırlanmıştır.</p>
-          <div class="proj-actions">
-            <!-- Google Play yayınlandıktan sonra aşağıdaki href'i uygulama linkiyle değiştir -->
-            <a href="https://play.google.com/store/search?q=Ferbil%20Studio&c=apps" target="_blank" rel="noopener" class="btn-sm green" data-i18n="app1_store">▶ Google Play'de Gör</a>
-            <a href="privacy-policy.html" class="btn-sm" data-i18n="btn_privacy">🔒 Gizlilik Politikası</a>
-            <button type="button" class="btn-sm purple" onclick="openEmailModal('corporate')" data-i18n="btn_support">Destek</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- Yakında: Mobil Oyunlar -->
-      <article class="proj-card">
-        <div class="proj-thumb icon-mode games-bg" style="font-size: 3.6rem;">
-          🎮
-          <span class="thumb-badge soon" data-i18n="badge_soon">Yakında</span>
-        </div>
-        <div class="proj-body">
-          <div class="proj-tags">
-            <span class="tag purple">Ferbil Studio</span>
-            <span class="tag">Godot Engine</span>
-            <span class="tag" data-i18n="tag_mobile_game">Mobil Oyun</span>
-          </div>
-          <h3 data-i18n="app2_t">Yaklaşan Android Oyunları</h3>
-          <p data-i18n="app2_d">Godot Engine ile geliştirilen 2D &amp; 3D mobil oyun projelerimiz çok yakında Google Play Store'da yerini alacak. Yeni oyun duyuruları ve güncellemeler burada paylaşılacaktır.</p>
-          <div class="proj-actions">
-            <a href="#projects" class="btn-sm" data-i18n="app2_preview">Oyun Projelerini Gör →</a>
-            <a href="privacy-policy.html" class="btn-sm" data-i18n="btn_privacy">🔒 Gizlilik Politikası</a>
-          </div>
-        </div>
-      </article>
+    <div class="coming-soon-box">
+      <div class="coming-soon-icon">🚀</div>
+      <h3 class="gradient-txt" data-i18n="apps_soon_title">Çok Yakında Yayında</h3>
+      <p data-i18n="apps_soon_desc">Ferbil Studio'nun yeni Android uygulamaları ve oyunları çok yakında Google Play Store'da sizlerle olacak.</p>
+      <div class="proj-actions" style="justify-content: center;">
+        <a href="privacy-policy.html" class="btn-sm" data-i18n="btn_privacy">🔒 Gizlilik Politikası</a>
+        <button type="button" class="btn-sm purple" onclick="openEmailModal('corporate')" data-i18n="btn_support">Destek</button>
+      </div>
     </div>
   </div>
 </section>
@@ -610,14 +584,8 @@ const i18n = {
     cta_apps: "Google Play Uygulamaları", cta_projects: "Tüm Projeler", cta_hire: "İletişime Geç",
     apps_title: "Google Play Uygulamaları & Oyunlar",
     apps_sub: "Ferbil Studio tarafından Android için geliştirilen resmi Google Play yayınları.",
-    badge_play: "Google Play", badge_soon: "Yakında",
-    tag_utility: "Araç / Utility", tag_mobile_game: "Mobil Oyun",
-    app1_t: "Dönüştürücü",
-    app1_d: "Günlük kullanımda hızlı, sade ve çevrimdışı çalışabilen Android dönüştürücü uygulaması. Temiz arayüzü ve gizlilik odaklı yapısıyla Google Play'de yayınlanmak üzere hazırlanmıştır.",
-    app1_store: "▶ Google Play'de Gör",
-    app2_t: "Yaklaşan Android Oyunları",
-    app2_d: "Godot Engine ile geliştirilen 2D & 3D mobil oyun projelerimiz çok yakında Google Play Store'da yerini alacak. Yeni oyun duyuruları ve güncellemeler burada paylaşılacaktır.",
-    app2_preview: "Oyun Projelerini Gör →",
+    apps_soon_title: "Çok Yakında Yayında",
+    apps_soon_desc: "Ferbil Studio'nun yeni Android uygulamaları ve oyunları çok yakında Google Play Store'da sizlerle olacak.",
     btn_privacy: "🔒 Gizlilik Politikası", btn_support: "Destek",
     srv_title: "Sizin İçin Neler Geliştirebilirim?", srv_sub: "İhtiyaçlarınıza özel, temiz ve sürdürülebilir yazılım çözümleri.",
     srv1_t: "Mobil Uygulamalar (.NET MAUI & Android)", srv1_d: "Google Play standartlarına uygun, modern arayüzlü, çevrimdışı çalışabilen, medya/araç odaklı ve çoklu dil destekli Android uygulamaları.",
@@ -677,14 +645,8 @@ const i18n = {
     cta_apps: "Google Play Apps", cta_projects: "All Projects", cta_hire: "Contact Me",
     apps_title: "Google Play Apps & Games",
     apps_sub: "Official Android releases published by Ferbil Studio on Google Play.",
-    badge_play: "Google Play", badge_soon: "Coming Soon",
-    tag_utility: "Utility", tag_mobile_game: "Mobile Game",
-    app1_t: "Dönüştürücü (Converter)",
-    app1_d: "A fast, clean, offline-ready Android converter app built for everyday use. Designed with a minimal UI and a privacy-first architecture for Google Play.",
-    app1_store: "▶ View on Google Play",
-    app2_t: "Upcoming Android Games",
-    app2_d: "Our 2D & 3D mobile game titles built with Godot Engine are coming soon to Google Play Store. Release updates and playable builds will be featured here.",
-    app2_preview: "Explore Game Projects →",
+    apps_soon_title: "Coming Very Soon",
+    apps_soon_desc: "Ferbil Studio's upcoming Android apps and games will be live on Google Play Store very soon.",
     btn_privacy: "🔒 Privacy Policy", btn_support: "Support",
     srv_title: "What I Can Build For You", srv_sub: "Clean, maintainable software tailored to your exact requirements.",
     srv1_t: "Mobile Apps (.NET MAUI & Android)", srv1_d: "Google Play-ready Android applications with modern UI, offline functionality, utility/media features, and bilingual localization.",
