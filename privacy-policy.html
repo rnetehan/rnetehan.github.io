@@ -20,6 +20,22 @@
     --mut: #94a3b8;
     --acc: #38bdf8;
     --acc2: #8b5cf6;
+    --nav-bg: rgba(11, 13, 20, 0.9);
+    --heading: #dbeafe;
+    --badge-txt: #7dd3fc;
+  }
+  [data-theme="light"] {
+    --bg: #f8fafc;
+    --bg2: #f1f5f9;
+    --card: #ffffff;
+    --line: #cbd5e1;
+    --txt: #0f172a;
+    --mut: #475569;
+    --acc: #0284c7;
+    --acc2: #7c3aed;
+    --nav-bg: rgba(248, 250, 252, 0.92);
+    --heading: #0f172a;
+    --badge-txt: #0369a1;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -36,7 +52,7 @@
     position: sticky; top: 0; z-index: 50;
     display: flex; align-items: center; justify-content: space-between;
     padding: 16px 6vw;
-    background: rgba(11, 13, 20, 0.9);
+    background: var(--nav-bg);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
   }
@@ -49,23 +65,23 @@
     width: 32px; height: 32px; border-radius: 8px; object-fit: cover;
     border: 1px solid var(--line);
   }
-  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
   .back-btn {
     padding: 6px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
     background: var(--card); border: 1px solid var(--line); color: var(--txt);
   }
   .back-btn:hover { border-color: var(--acc); color: var(--acc); text-decoration: none; }
-  .lang-btn {
+  .lang-btn, .theme-btn {
     background: var(--card); color: var(--txt); border: 1px solid var(--line);
     padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: 0.8rem; cursor: pointer;
   }
-  .lang-btn:hover { border-color: var(--acc); color: var(--acc); }
+  .lang-btn:hover, .theme-btn:hover { border-color: var(--acc); color: var(--acc); }
 
   main { max-width: 860px; margin: 0 auto; padding: 56px 6vw 80px; }
   .page-badge {
     display: inline-block; padding: 5px 12px; border-radius: 999px;
     background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3);
-    color: #7dd3fc; font-size: 0.8rem; font-weight: 600; margin-bottom: 14px;
+    color: var(--badge-txt); font-size: 0.8rem; font-weight: 600; margin-bottom: 14px;
   }
   h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); margin-bottom: 10px; }
   .updated { color: var(--mut); font-size: 0.9rem; margin-bottom: 32px; }
@@ -74,7 +90,7 @@
     background: var(--card); border: 1px solid var(--line);
     border-radius: 16px; padding: 28px; margin-bottom: 20px;
   }
-  .policy-card h2 { font-size: 1.25rem; margin-bottom: 10px; color: #dbeafe; }
+  .policy-card h2 { font-size: 1.25rem; margin-bottom: 10px; color: var(--heading); }
   .policy-card p { color: var(--mut); margin-bottom: 10px; font-size: 0.95rem; }
   .policy-card p:last-child { margin-bottom: 0; }
   .policy-card ul { margin: 8px 0 8px 20px; color: var(--mut); font-size: 0.95rem; }
@@ -101,6 +117,7 @@
   </a>
   <div class="nav-right">
     <a href="index.html" class="back-btn" id="backLink">← Ana Sayfa</a>
+    <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Tema Değiştir">☀️</button>
     <button class="lang-btn" id="langToggle" onclick="toggleLang()">EN</button>
   </div>
 </nav>
@@ -178,22 +195,22 @@
 
     <div class="policy-card">
       <h2>2. Information We Collect</h2>
-      <p>In our apps, your information is never sent to external servers; all operations run locally on your device. Your data never leaves your device and is not collected, sold, or shared with any third parties.</p>
+      <p>In our apps, your information is never sent to any external server; all operations run locally on your own device. Your data never leaves your device and is not collected, sold, or shared with any third-party individuals or organizations.</p>
       <ul>
-        <li><strong>On-Device Data:</strong> App preferences (such as language or theme) and game save/progress files are stored locally on your device.</li>
-        <li><strong>Support Emails:</strong> If you contact us via email for support, your email address and message are used solely to respond to your inquiry.</li>
+        <li><strong>On-Device Data:</strong> App preferences (language, theme, etc.) or in-game save/progress data are stored locally only on your own device.</li>
+        <li><strong>Contact Data:</strong> If you email us for support, your email address and message content are used solely to respond to your request.</li>
       </ul>
     </div>
 
     <div class="policy-card">
       <h2>3. Third-Party Services</h2>
-      <p>Our apps or upcoming games may use trusted third-party services provided by Google for core functionality, crash diagnostics, or advertising:</p>
+      <p>Our apps or upcoming games may use trusted third-party Google services for app functionality, crash tracking, or displaying ads:</p>
       <ul>
         <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Play Services</a></li>
-        <li><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">Google AdMob</a> (only in ad-supported app/game releases)</li>
-        <li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Google Analytics for Firebase / Crashlytics</a> (only in releases with diagnostics enabled)</li>
+        <li><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">Google AdMob</a> (only in app/game versions that include ads)</li>
+        <li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Google Analytics for Firebase / Crashlytics</a> (only in versions with crash and performance diagnostics enabled)</li>
       </ul>
-      <p>These services may process anonymous technical information (such as device model or advertising ID) in accordance with their own privacy policies.</p>
+      <p>These services may process technical data such as device type or anonymous advertising ID in accordance with their own privacy policies.</p>
     </div>
 
     <div class="policy-card">
@@ -228,7 +245,19 @@
 </footer>
 
 <script>
-let cur = 'tr';
+const params = new URLSearchParams(window.location.search);
+let cur = params.get('lang') === 'en' ? 'en' : (params.get('lang') === 'tr' ? 'tr' : (localStorage.getItem('ferbil_lang') === 'en' ? 'en' : 'tr'));
+let curTheme = localStorage.getItem('ferbil_theme') === 'light' ? 'light' : 'dark';
+
+function applyTheme(theme) {
+  curTheme = theme;
+  document.documentElement.setAttribute('data-theme', curTheme);
+  document.getElementById('themeToggle').textContent = curTheme === 'dark' ? '☀️' : '🌙';
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', curTheme === 'dark' ? '#0b0d14' : '#f8fafc');
+  try { localStorage.setItem('ferbil_theme', curTheme); } catch(e) {}
+}
+function toggleTheme() { applyTheme(curTheme === 'dark' ? 'light' : 'dark'); }
+
 function applyLang(lang) {
   cur = lang;
   document.documentElement.lang = cur;
@@ -237,10 +266,12 @@ function applyLang(lang) {
   document.getElementById('backLink').textContent = cur === 'tr' ? '← Ana Sayfa' : '← Home';
   document.getElementById('block-tr').classList.toggle('active', cur === 'tr');
   document.getElementById('block-en').classList.toggle('active', cur === 'en');
+  try { localStorage.setItem('ferbil_lang', cur); } catch(e) {}
 }
 function toggleLang() { applyLang(cur === 'tr' ? 'en' : 'tr'); }
-const params = new URLSearchParams(window.location.search);
-applyLang(params.get('lang') === 'en' ? 'en' : 'tr');
+
+applyTheme(curTheme);
+applyLang(cur);
 </script>
 </body>
 </html>
