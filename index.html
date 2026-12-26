@@ -23,6 +23,33 @@
     --green: #22c55e;
     --amber: #f59e0b;
     --red: #f43f5e;
+    --nav-bg: rgba(11, 13, 20, 0.88);
+    --channel-bg: rgba(11, 13, 20, 0.65);
+    --chip-txt: #dbeafe;
+    --tag-txt: #7dd3fc;
+    --tag-purple-txt: #c4b5fd;
+    --tag-green-txt: #86efac;
+    --btn-red-txt: #fda4af;
+  }
+  [data-theme="light"] {
+    --bg: #f8fafc;
+    --bg2: #f1f5f9;
+    --card: #ffffff;
+    --line: #cbd5e1;
+    --txt: #0f172a;
+    --mut: #475569;
+    --acc: #0284c7;
+    --acc2: #7c3aed;
+    --green: #16a34a;
+    --amber: #d97706;
+    --red: #e11d48;
+    --nav-bg: rgba(248, 250, 252, 0.9);
+    --channel-bg: rgba(255, 255, 255, 0.92);
+    --chip-txt: #1e293b;
+    --tag-txt: #0369a1;
+    --tag-purple-txt: #6d28d9;
+    --tag-green-txt: #15803d;
+    --btn-red-txt: #be123c;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -41,7 +68,7 @@
     position: sticky; top: 0; z-index: 50;
     display: flex; align-items: center; justify-content: space-between;
     padding: 16px 6vw;
-    background: rgba(11, 13, 20, 0.88);
+    background: var(--nav-bg);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
   }
@@ -67,12 +94,13 @@
     font-weight: 700; font-size: 0.82rem; transition: 0.2s;
   }
   .nav-cta:hover { transform: translateY(-1px); filter: brightness(1.08); }
-  .lang-btn {
+  .lang-btn, .theme-btn {
     background: var(--card); color: var(--txt); border: 1px solid var(--line);
     padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: 0.8rem; cursor: pointer;
+    transition: 0.2s;
   }
-  .lang-btn:hover { border-color: var(--acc); color: var(--acc); }
-  @media (max-width: 1040px) { .nav-links { display: none; } }
+  .lang-btn:hover, .theme-btn:hover { border-color: var(--acc); color: var(--acc); }
+  @media (max-width: 1080px) { .nav-links { display: none; } }
   @media (max-width: 480px) { .brand-sub { display: none; } }
 
   /* HERO */
@@ -88,7 +116,7 @@
     display: inline-flex; align-items: center; gap: 8px;
     padding: 6px 14px; border-radius: 999px;
     background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.35);
-    color: #86efac; font-size: 0.82rem; font-weight: 600; margin-bottom: 22px;
+    color: var(--tag-green-txt); font-size: 0.82rem; font-weight: 600; margin-bottom: 22px;
   }
   .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
   .hero h1 {
@@ -124,14 +152,14 @@
     display: inline-flex; align-items: center; gap: 8px;
     padding: 7px 14px; border-radius: 999px;
     background: rgba(139, 92, 246, 0.14); border: 1px solid rgba(139, 92, 246, 0.35);
-    color: #c4b5fd; font-size: 0.82rem; font-weight: 600;
+    color: var(--tag-purple-txt); font-size: 0.82rem; font-weight: 600;
   }
 
   /* SKILLS */
   .skills-grid { display: flex; flex-wrap: wrap; gap: 10px; }
   .chip {
     padding: 8px 15px; border-radius: 10px; background: var(--card);
-    border: 1px solid var(--line); font-size: 0.88rem; font-weight: 600; color: #dbeafe;
+    border: 1px solid var(--line); font-size: 0.88rem; font-weight: 600; color: var(--chip-txt);
   }
 
   /* SERVICES */
@@ -180,10 +208,10 @@
   .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
   .tag {
     font-size: 0.74rem; padding: 3px 9px; border-radius: 999px;
-    background: rgba(56, 189, 248, 0.12); color: #7dd3fc; font-weight: 600;
+    background: rgba(56, 189, 248, 0.12); color: var(--tag-txt); font-weight: 600;
   }
-  .tag.purple { background: rgba(139, 92, 246, 0.16); color: #c4b5fd; }
-  .tag.green { background: rgba(34, 197, 94, 0.14); color: #86efac; }
+  .tag.purple { background: rgba(139, 92, 246, 0.16); color: var(--tag-purple-txt); }
+  .tag.green { background: rgba(34, 197, 94, 0.14); color: var(--tag-green-txt); }
   .proj-body h3 { font-size: 1.18rem; margin-bottom: 8px; }
   .proj-body p { font-size: 0.9rem; color: var(--mut); margin-bottom: 16px; flex: 1; }
   .proj-actions { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -194,9 +222,9 @@
     transition: 0.2s; cursor: pointer; font-family: inherit;
   }
   .btn-sm:hover { border-color: var(--acc); color: var(--acc); }
-  .btn-sm.green { background: rgba(34, 197, 94, 0.15); border-color: rgba(34, 197, 94, 0.45); color: #86efac; }
-  .btn-sm.red { background: rgba(244, 63, 94, 0.15); border-color: rgba(244, 63, 94, 0.45); color: #fda4af; }
-  .btn-sm.purple { background: rgba(139, 92, 246, 0.15); border-color: rgba(139, 92, 246, 0.45); color: #c4b5fd; }
+  .btn-sm.green { background: rgba(34, 197, 94, 0.15); border-color: rgba(34, 197, 94, 0.45); color: var(--tag-green-txt); }
+  .btn-sm.red { background: rgba(244, 63, 94, 0.15); border-color: rgba(244, 63, 94, 0.45); color: var(--btn-red-txt); }
+  .btn-sm.purple { background: rgba(139, 92, 246, 0.15); border-color: rgba(139, 92, 246, 0.45); color: var(--tag-purple-txt); }
 
   /* COMING SOON BANNER */
   .coming-soon-box {
@@ -220,7 +248,7 @@
     gap: 18px; max-width: 820px; margin: 0 auto 24px; text-align: left;
   }
   .contact-channel {
-    background: rgba(11, 13, 20, 0.65); border: 1px solid var(--line);
+    background: var(--channel-bg); border: 1px solid var(--line);
     border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px;
     transition: 0.2s;
   }
@@ -230,8 +258,8 @@
     font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
     padding: 3px 10px; border-radius: 999px;
   }
-  .channel-label.corp { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; }
-  .channel-label.pers { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; }
+  .channel-label.corp { background: rgba(139, 92, 246, 0.18); color: var(--tag-purple-txt); }
+  .channel-label.pers { background: rgba(56, 189, 248, 0.15); color: var(--tag-txt); }
   .contact-channel h3 { font-size: 1.1rem; }
   .contact-channel p { font-size: 0.88rem; color: var(--mut); margin: 0; flex: 1; }
   .channel-mail {
@@ -319,6 +347,7 @@
       <li><a href="#contact" data-i18n="nav_contact">İletişim</a></li>
     </ul>
     <a href="#contact" class="nav-cta" data-i18n="nav_cta">✉️ İletişim</a>
+    <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Tema Değiştir">☀️</button>
     <button class="lang-btn" id="langToggle" onclick="toggleLang()">EN</button>
   </div>
 </nav>
@@ -636,48 +665,48 @@ const i18n = {
   },
   en: {
     page_title: "Metehan & Ferbil Studio | Game, Mobile App & Software Developer",
-    nav_apps: "Google Play", nav_services: "Services", nav_projects: "Projects", nav_skills: "Tech Stack", nav_privacy: "Privacy", nav_contact: "Contact",
+    nav_apps: "Google Play", nav_services: "Services", nav_projects: "Projects", nav_skills: "Technologies", nav_privacy: "Privacy", nav_contact: "Contact",
     nav_cta: "✉️ Contact", fab_contact: "✉️ Contact",
     status: "Ferbil Studio • Google Play & Freelance",
     hero_hi: "Hi, I'm Metehan —",
     hero_role: "Game, Mobile & Software Developer",
-    hero_desc: "Under Ferbil Studio, I publish practical Android apps and upcoming 2D/3D Godot games on Google Play, alongside .NET MAUI, C# WinForms, and Python / MySQL / SQLite software.",
-    cta_apps: "Google Play Apps", cta_projects: "Sample Projects", cta_hire: "Contact Me",
+    hero_desc: "Under Ferbil Studio, I develop practical Android apps and 2D/3D Godot games for Google Play, as well as .NET MAUI, C# WinForms, and Python / MySQL / SQLite software solutions.",
+    cta_apps: "Google Play Apps", cta_projects: "Some Sample Projects", cta_hire: "Contact Me",
     apps_title: "Google Play Apps & Games",
-    apps_sub: "Official Android releases published by Ferbil Studio on Google Play.",
+    apps_sub: "Official Google Play releases developed for Android by Ferbil Studio.",
     apps_soon_title: "Coming Very Soon",
-    apps_soon_desc: "Ferbil Studio's upcoming Android apps and games will be live on Google Play Store very soon.",
+    apps_soon_desc: "Ferbil Studio's new Android apps and games will be available on Google Play Store very soon.",
     btn_privacy: "🔒 Privacy Policy", btn_support: "Support",
-    srv_title: "What I Can Build For You", srv_sub: "Clean, maintainable software tailored to your exact requirements.",
-    srv1_t: "Mobile Apps (.NET MAUI & Android)", srv1_d: "Google Play-ready Android applications with modern UI, offline functionality, utility/media features, and bilingual localization.",
-    srv2_t: "2D & 3D Games (Godot)", srv2_d: "Full gameplay systems, character controllers, AI behavior, inventory & quest systems, save/load, UI/HUD, and localization for PC and mobile.",
-    srv3_t: "Desktop Software (C# / .NET)", srv3_d: "Custom Windows management tools, Admin/User portals, CRUD apps, photo galleries, and automated SQLite / MySQL database backups.",
-    srv4_t: "Python, Databases & Web", srv4_d: "Python automation scripts, clean MySQL & SQLite relational schemas, and modern responsive HTML5 & CSS3 landing pages.",
-    proj_title: "Featured Projects", proj_sub: "Real, shippable applications — try the live builds and explore the repositories.",
-    p1_t: "MelodyBox — Music Player",
-    p1_d: "100% free cross-platform music app for Android & Windows featuring Spotify playlist import, smart background pre-caching, offline downloads, and TR/EN localization.",
+    srv_title: "What Can I Build For You?", srv_sub: "Clean and maintainable software solutions tailored to your needs.",
+    srv1_t: "Mobile Apps (.NET MAUI & Android)", srv1_d: "Android applications compliant with Google Play standards, featuring modern UI, offline functionality, media/utility focus, and multi-language support.",
+    srv2_t: "2D & 3D Games (Godot)", srv2_d: "Character control, AI, inventory/quest systems, save/load, UI/HUD, and localization for 2D/3D games on PC and mobile.",
+    srv3_t: "Desktop Software (C# / .NET)", srv3_d: "Custom Windows management software for businesses, Admin/User panels, multi-photo galleries, and automatic SQLite / MySQL backups.",
+    srv4_t: "Python, Databases & Web", srv4_d: "Python automation tools, well-structured MySQL & SQLite database architecture, and modern mobile-friendly HTML5 & CSS3 web pages.",
+    proj_title: "Featured Projects", proj_sub: "Real applications you can download and try directly, along with open-source repositories.",
+    p1_t: "MelodyBox — Music App",
+    p1_d: "100% free Android & Windows music app offering Spotify playlist import, smart background pre-downloading, unlimited offline downloads, and TR/EN language support.",
     p1_apk: "Download Android .APK", p1_exe: "Download Windows .EXE",
     tag_3d: "3D Game",
     p2_t: "St. Jude Laboratory (3D Game)",
-    p2_d: "First-person 3D survival horror game set in a secret laboratory with sound/light stealth AI, night vision, 3-slot inventory, save/load, and TR/EN localization.",
+    p2_d: "First-person 3D horror game set in a secret laboratory featuring sound/light-sensitive AI, night vision, a 3-slot inventory, save system, and TR/EN language support.",
     p2_play: "Download Windows .EXE", p2_show: "Showcase →",
-    p3_t: "Emlakçı — Real Estate Desktop",
-    p3_d: "Full desktop real estate management system with Admin/User portals, multi-image property galleries, advanced filtering, and automated SQLite database backups.",
+    p3_t: "Emlakçı — Desktop Management System",
+    p3_d: "Desktop real estate management app featuring Admin/User roles, multi-photo galleries, detailed listing filtering, and automatic SQLite backups.",
     p3_src: "Source Code →",
-    tag_resp: "Responsive",
-    p4_t: "Hayko Cepkin — Discography Site",
-    p4_d: "Modern dark-themed responsive artist website showcasing discography, song stories, stage history, and dynamic event listings.",
+    tag_resp: "Mobile Friendly",
+    p4_t: "Hayko Cepkin — Discography Website",
+    p4_d: "Dark-themed, mobile-friendly artist website presenting discography, song stories, stage history, and a dynamic event list.",
     p4_demo: "Live Demo →",
-    sk_title: "Tech Stack & Tools", sk_sub: "Technologies I work with daily.",
+    sk_title: "Technologies I Use", sk_sub: "Tools and languages I actively build with.",
     ct_title: "Get in Touch",
-    ct_desc: "Reach out through the right channel for Google Play app support, business partnerships, or personal freelance inquiries.",
+    ct_desc: "You can reach out directly through the appropriate channel for Google Play apps, business partnerships, or individual freelance projects.",
     ch_corp_badge: "🏢 Business & Google Play",
     ch_corp_title: "Ferbil Studio — Business & Support",
-    ch_corp_desc: "For Google Play app/game support, privacy inquiries, publishing, and corporate partnerships.",
+    ch_corp_desc: "For Google Play app/game support, privacy inquiries, publishing, and business partnerships.",
     ch_corp_btn: "✉️ Send Business Email",
     ch_pers_badge: "👤 Personal & Freelance",
     ch_pers_title: "Metehan — Personal Contact",
-    ch_pers_desc: "For freelance software/game projects and direct developer communication.",
+    ch_pers_desc: "For individual project proposals, freelance software/game development, and direct developer communication.",
     ch_pers_btn: "✉️ Send Personal Email",
     ct_gh: "GitHub Profile (@rnetehan)",
     ct_privacy: "🔒 Privacy Policy",
@@ -697,8 +726,18 @@ const i18n = {
   }
 };
 
-let cur = 'tr';
+let cur = localStorage.getItem('ferbil_lang') === 'en' ? 'en' : 'tr';
+let curTheme = localStorage.getItem('ferbil_theme') === 'light' ? 'light' : 'dark';
 let activeChannel = 'corporate';
+
+function applyTheme(theme) {
+  curTheme = theme;
+  document.documentElement.setAttribute('data-theme', curTheme);
+  document.getElementById('themeToggle').textContent = curTheme === 'dark' ? '☀️' : '🌙';
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', curTheme === 'dark' ? '#0b0d14' : '#f8fafc');
+  try { localStorage.setItem('ferbil_theme', curTheme); } catch(e) {}
+}
+function toggleTheme() { applyTheme(curTheme === 'dark' ? 'light' : 'dark'); }
 
 function updateModalContent() {
   const email = EMAILS[activeChannel];
@@ -720,6 +759,7 @@ function applyLang(lang) {
     if (i18n[cur][k]) el.textContent = i18n[cur][k];
   });
   updateModalContent();
+  try { localStorage.setItem('ferbil_lang', cur); } catch(e) {}
 }
 function toggleLang() { applyLang(cur === 'tr' ? 'en' : 'tr'); }
 
@@ -746,7 +786,8 @@ function copyEmail() {
   }
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeEmailModal(); });
-applyLang('tr');
+applyTheme(curTheme);
+applyLang(cur);
 </script>
 </body>
 </html>
